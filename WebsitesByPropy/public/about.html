@@ -1,0 +1,454 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f7f8;
+      --ink:#1a1a1a;
+      --muted:#6b6b6b;
+      --brand:#cfc4ff;
+      --card:#e3e3e3;
+      --line:#e9e9e9;
+      --hover-bg: rgba(0,0,0,.06);
+      --hover-shadow: 0 6px 20px rgba(0,0,0,.12);
+      --align-offset: clamp(40px, 8vw, 160px);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:1100px;margin-inline:auto;padding-inline:24px}
+
+    /* Header (same as index) */
+    header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+    .bar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:24px 18px;gap:16px;min-height:88px}
+    .left,.right{display:flex;align-items:center}
+    .left{justify-content:flex-start}
+    .right{justify-content:flex-end}
+    .logo{height:26px;width:140px;background:#bbb;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+
+    /* Center nav */
+    .nav-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:28px;font-size:13px;letter-spacing:.04em}
+    .nav-link{display:flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;transition:transform .15s ease, background .2s ease, box-shadow .2s ease}
+    .nav-link:hover{background:#f2f2f2;box-shadow:0 2px 10px rgba(0,0,0,.06);transform:translateY(-1px)}
+    .nav-link:active{transform:scale(.96)}
+    .nav-link:focus-visible{outline:2px solid #bbb;outline-offset:2px}
+    .nav-link[aria-current="page"]{background:#f2f2f2}
+
+    /* Social icons */
+    .socials{display:flex;align-items:center;gap:18px}
+    .icon-link{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:36px;height:36px;border-radius:999px;color:var(--ink);
+      transition:transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+    }
+    .icon-link:hover{background:var(--hover-bg);transform:translateY(-2px) scale(1.06);box-shadow:var(--hover-shadow)}
+    .icon-link:active{transform:scale(.94)}
+    .icon-link:focus-visible{outline:2px solid #bbb;outline-offset:3px}
+    .icon{width:24px;height:24px;display:block}
+    .icon-ig rect,.icon-ig circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .icon-ig .ig-dot{fill:currentColor;stroke:none}
+    .icon-fill path{fill:currentColor}
+    .icon-fb{transform:translateY(-1px)}
+
+    /* Language switcher */
+    .lang-switch{display:flex;align-items:center;gap:8px}
+    .lang-select{
+      appearance:none;background:#fff;border:1px solid var(--line);border-radius:999px;
+      padding:6px 10px;font-size:12px;cursor:pointer;
+      transition:box-shadow .2s ease, transform .15s ease, background .2s ease;
+    }
+    .lang-select:hover{background:#f6f6f6;box-shadow:0 4px 12px rgba(0,0,0,.10);transform:translateY(-1px)}
+    .lang-select:focus-visible{outline:2px solid #bbb;outline-offset:2px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+    /* Mobile language drop-up */
+    .dropup { position: relative; }
+    .lang-trigger{
+      display:inline-flex;align-items:center;gap:8px;background:#fff;
+      border:1px solid var(--line);border-radius:999px;padding:8px 12px;
+      font-size:12px;font-weight:600;cursor:pointer;
+      transition:box-shadow .2s ease, transform .15s ease, background .2s ease;
+    }
+    .lang-trigger:hover{background:#f6f6f6;box-shadow:0 6px 18px rgba(0,0,0,.12);transform:translateY(-1px)}
+    .lang-trigger:focus-visible{outline:2px solid #bbb;outline-offset:2px}
+
+    .lang-menu{
+      position:absolute;right:0;bottom:46px;
+      background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;
+      box-shadow:0 12px 28px rgba(0,0,0,.14);min-width:160px;display:none;
+      transform-origin:bottom right;
+    }
+    .dropup.open .lang-menu{display:block;animation:popUp .14s ease-out}
+    .lang-menu li{
+      list-style:none;padding:8px 10px;border-radius:8px;font-size:13px;cursor:pointer;
+    }
+    .lang-menu li:hover,.lang-menu li[aria-selected="true"]{background:#f6f6f6}
+
+    @keyframes popUp{
+      from{opacity:0;transform:translateY(6px) scale(.98)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+
+    /* Show/hide for responsive */
+    .desktop-only{display:flex}
+    .mobile-only{display:none}
+    @media (max-width:600px){
+      .desktop-only{display:none}
+      .mobile-only{display:flex}
+      .dropup.mobile-only{position:absolute;right:16px;bottom:16px}
+    }
+
+    /* Page hero */
+    .page-hero{padding:54px 0;background:#eee;border-bottom:1px solid var(--line)}
+    .page-hero .title{font-size:40px;margin:0}
+    .page-hero .lead{margin:.4rem 0 0;color:var(--muted)}
+
+    /* About content */
+    .about-wrap{display:grid;grid-template-columns:320px 1fr;gap:36px;align-items:start;padding:48px 0}
+    .card{background:var(--card);border-radius:10px;padding:24px}
+    .avatar{width:220px;height:220px;border-radius:50%;background:#d8d8d8;margin:auto;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+    .avatar + .name{margin:16px 0 4px;text-align:center;font-weight:700;font-size:20px}
+    .avatar + .name + .role{margin:0 0 10px;text-align:center;color:var(--muted);font-size:13px}
+    .social-mini{display:flex;justify-content:center;gap:14px;margin-top:10px}
+
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:#f1eeff;border:1px solid #d8d2ff;color:#2b2862;padding:6px 10px;border-radius:999px;font-size:12px}
+
+    .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+    .fact{background:#f1f1f1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+
+    .timeline{display:grid;gap:14px;margin-top:10px}
+    .t-item{background:#f7f7f7;border:1px solid var(--line);border-radius:10px;padding:12px}
+    .t-item .when{font-size:12px;color:var(--muted)}
+    .t-item .what{margin:4px 0 0;font-weight:600}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;transition:box-shadow .2s ease, transform .15s ease, background .2s ease}
+    .btn:hover{background:#f2f2f2;box-shadow:0 2px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
+
+    /* Drawer */
+    .hamburger{display:none;gap:6px;flex-direction:column;justify-content:center;align-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+    .hamburger span{display:block;width:20px;height:2px;background:#111;transition:transform .25s ease, opacity .25s ease}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:2000}
+    .drawer{position:fixed;top:0;right:0;bottom:0;width:290px;max-width:85vw;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .3s ease;border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:2001}
+    .drawer header{border-bottom:1px solid var(--line)}
+    .drawer .panel{padding:18px}
+    .drawer a{display:flex;align-items:center;justify-content:space-between;padding:12px 6px;border-radius:8px}
+    .drawer a:hover{background:#f6f6f6}
+    .drawer-open .drawer{transform:translateX(0)}
+    .drawer-open .drawer-backdrop{opacity:1;pointer-events:auto}
+
+    /* Desktop alignment */
+    @media (min-width:1024px){
+      .bar.container{max-width:unset}
+      .left{position:absolute;left:16px;top:50%;transform:translateY(-50%);}
+      .right{position:absolute;right:16px;bottom:12px}
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .about-wrap{grid-template-columns:1fr;gap:20px}
+      .avatar{width:180px;height:180px}
+      .facts{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:600px){
+      .nav-center{display:none}
+      .hamburger{display:flex}
+      .facts{grid-template-columns:1fr}
+      .icon{width:24px;height:24px}
+      .icon-link{width:36px;height:36px}
+      .socials{gap:16px}
+    }
+  </style>
+  <link rel="stylesheet" href="theme-dark.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="bar container">
+      <div class="left"><div class="logo">YOUR LOGO</div></div>
+
+      <nav class="nav-center" aria-label="primary">
+        <a class="nav-link" href="index.html#contact" data-i18n="nav.contact">CONTACT</a>
+        <a class="nav-link" href="index.html#projects" data-i18n="nav.projects">MY WEBSITES</a>
+        <a class="nav-link" href="about.html" aria-current="page" data-i18n="nav.about">ABOUT ME</a>
+      </nav>
+
+      <div class="right">
+        <div class="socials" title="Social media">
+          <a class="icon-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg class="icon icon-ig" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <circle class="ig-dot" cx="17.5" cy="6.5" r="1.3"></circle>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg class="icon icon-fb icon-fill" viewBox="0 0 24 24">
+              <path d="M13.5 9H16V6h-2.5C10.9 6 10 7.9 10 10v2h-2v3h2v7h3v-7h2.3l.7-3H13v-2c0-.6.4-1 1-1Z"/>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg class="icon icon-fill" viewBox="0 0 24 24">
+              <path d="M15.5 3h-2.8v12a3 3 0 1 1-3.1-3 3 3 0 0 1 1.6.5V9.6a6 6 0 1 0 4.7 5.9V9c1 .8 2.2 1.3 3.5 1.5V7.7a4.9 4.9 0 0 1-3.5-1.5A4.9 4.9 0 0 1 15.5 3Z"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Desktop language select -->
+        <div class="lang-switch desktop-only" style="margin-left:12px">
+          <label class="sr-only" for="langSelect">Language</label>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="de">DE</option>
+            <option value="pl">PL</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="drawer" id="drawer" aria-label="mobile">
+    <header class="bar" style="padding:14px 16px;min-height:auto">
+      <div class="left"><div class="logo">YOUR LOGO</div></div>
+      <button class="hamburger" id="hamburgerClose" aria-label="Close menu"><span></span><span></span><span></span></button>
+    </header>
+    <div class="panel">
+      <a href="index.html#contact" data-i18n="nav.contact">CONTACT</a>
+      <a href="index.html#projects" data-i18n="nav.projects">MY WEBSITES</a>
+      <a href="about.html" data-i18n="nav.about">ABOUT ME</a>
+    </div>
+    <div class="panel" style="margin-top:auto;border-top:1px solid var(--line)">
+      <div class="socials" title="Social media" style="width:max-content">
+        <a class="icon-link" href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+          <svg class="icon icon-ig" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <circle class="ig-dot" cx="17.5" cy="6.5" r="1.3"></circle>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+          <svg class="icon icon-fb icon-fill" viewBox="0 0 24 24">
+            <path d="M13.5 9H16V6h-2.5C10.9 6 10 7.9 10 10v2h-2v3h2v7h3v-7h2.3l.7-3H13v-2c0-.6.4-1 1-1Z"/>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://www.tiktok.com/" target="_blank" aria-label="TikTok">
+          <svg class="icon icon-fill" viewBox="0 0 24 24">
+            <path d="M15.5 3h-2.8v12a3 3 0 1 1-3.1-3 3 3 0 0 1 1.6.5V9.6a6 6 0 1 0 4.7 5.9V9c1 .8 2.2 1.3 3.5 1.5V7.7a4.9 4.9 0 0 1 3.5-1.5A4.9 4.9 0 0 1 15.5 3Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile language picker (drop-up) -->
+      <div class="lang-switch mobile-only dropup" id="mobileDropup">
+        <button id="langTrigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <span id="langCurrent">EN</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul id="langMenu" class="lang-menu" role="listbox" aria-labelledby="langTrigger">
+          <li role="option" data-lang="en" aria-selected="false">English</li>
+          <li role="option" data-lang="de" aria-selected="false">Deutsch</li>
+          <li role="option" data-lang="pl" aria-selected="false">Polski</li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="title" data-i18n="about.title">About Me</h1>
+      <p class="lead" data-i18n="about.lead">A quick snapshot of who I am, what I love building, and how I work.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="container">
+    <div class="about-wrap">
+      <!-- Left column -->
+      <aside class="card">
+        <div class="avatar" role="img" aria-label="Profile photo placeholder"></div>
+        <div class="name">Your Name</div>
+        <div class="role">Web Designer &amp; Front-End Dev</div>
+
+        <div class="facts">
+          <div class="fact"><strong>5+</strong> yrs experience</div>
+          <div class="fact"><strong>40+</strong> projects shipped</div>
+          <div class="fact"><strong>GMT+2</strong> timezone</div>
+          <div class="fact">Speaks EN / FI</div>
+        </div>
+
+        <div class="social-mini">
+          <a class="icon-link" href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <svg class="icon icon-ig" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <circle class="ig-dot" cx="17.5" cy="6.5" r="1.3"></circle>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <svg class="icon icon-fb icon-fill" viewBox="0 0 24 24">
+              <path d="M13.5 9H16V6h-2.5C10.9 6 10 7.9 10 10v2h-2v3h2v7h3v-7h2.3l.7-3H13v-2c0-.6.4-1 1-1Z"/>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://www.tiktok.com/" target="_blank" aria-label="TikTok">
+            <svg class="icon icon-fill" viewBox="0 0 24 24">
+              <path d="M15.5 3h-2.8v12a3 3 0 1 1-3.1-3 3 3 0 0 1 1.6.5V9.6a6 6 0 1 0 4.7 5.9V9c1 .8 2.2 1.3 3.5 1.5V7.7a4.9 4.9 0 0 1 3.5-1.5A4.9 4.9 0 0 1 15.5 3Z"/>
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right column -->
+      <section>
+        <div class="card" style="margin-bottom:18px">
+          <h3 style="margin:0 0 8px" data-i18n="about.introTitle">Hi, I’m Your Name 👋</h3>
+          <p style="margin:0" data-i18n="about.introText">
+            I design and build clean, fast websites with a focus on clarity, performance, and delightful micro-interactions.
+            My process is simple: understand your goal, explore options, prototype quickly, and ship reliable code.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:18px">
+          <h3 style="margin:0 0 10px" data-i18n="about.skillsTitle">Skills &amp; Tools</h3>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS / Tailwind</span><span class="chip">JavaScript</span>
+            <span class="chip">React</span><span class="chip">Figma</span><span class="chip">Accessibility</span>
+            <span class="chip">SEO Basics</span><span class="chip">Performance</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px" data-i18n="about.highlightsTitle">Recent Highlights</h3>
+          <div class="timeline">
+            <div class="t-item">
+              <div class="when" data-i18n="about.h2025">2025</div>
+              <div class="what" data-i18n="about.h2025Text">Launched a small-business site that boosted conversions by 38%.</div>
+            </div>
+            <div class="t-item">
+              <div class="when" data-i18n="about.h2024">2024</div>
+              <div class="what" data-i18n="about.h2024Text">Built a portfolio theme with accessibility-first components.</div>
+            </div>
+            <div class="t-item">
+              <div class="when" data-i18n="about.h2023">2023</div>
+              <div class="what" data-i18n="about.h2023Text">Created a design system starter adopted by multiple teams.</div>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <a class="btn" href="index.html#contact" data-i18n="about.cta">Work with me</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="max-width:1100px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-top:1px solid var(--line)">
+        <div class="footer-links">
+          <a href="#" data-i18n="footer.privacy">Privacy</a>
+          <a href="#" data-i18n="footer.terms">Terms</a>
+          <a href="#" data-i18n="footer.imprint">Imprint</a>
+        </div>
+        <div>© <span id="year"></span> Your Company</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- About page i18n only (shared behavior comes from script.js) -->
+  <script>
+  (function(){
+    const STORAGE_KEY = 'site_lang';
+    const DEFAULT_LANG = localStorage.getItem(STORAGE_KEY) || 'en';
+
+    const i18n = {
+      en: {
+        'nav.contact':'CONTACT','nav.projects':'MY WEBSITES','nav.about':'ABOUT ME',
+        'about.title':'About Me','about.lead':'A quick snapshot of who I am, what I love building, and how I work.',
+        'about.introTitle':'Hi, I’m Your Name 👋',
+        'about.introText':'I design and build clean, fast websites with a focus on clarity, performance, and delightful micro-interactions. My process is simple: understand your goal, explore options, prototype quickly, and ship reliable code.',
+        'about.skillsTitle':'Skills & Tools','about.highlightsTitle':'Recent Highlights',
+        'about.h2025':'2025','about.h2025Text':'Launched a small-business site that boosted conversions by 38%.',
+        'about.h2024':'2024','about.h2024Text':'Built a portfolio theme with accessibility-first components.',
+        'about.h2023':'2023','about.h2023Text':'Created a design system starter adopted by multiple teams.',
+        'about.cta':'Work with me',
+        'footer.privacy':'Privacy','footer.terms':'Terms','footer.imprint':'Imprint'
+      },
+      de: {
+        'nav.contact':'KONTAKT','nav.projects':'MEINE WEBSEITEN','nav.about':'ÜBER MICH',
+        'about.title':'Über mich','about.lead':'Ein kurzer Überblick, wer ich bin, was ich gern baue und wie ich arbeite.',
+        'about.introTitle':'Hi, ich bin Your Name 👋',
+        'about.introText':'Ich entwerfe und baue saubere, schnelle Websites mit Fokus auf Klarheit, Performance und feine Details. Mein Prozess: Ziel verstehen, Optionen prüfen, schnell prototypen und zuverlässigen Code liefern.',
+        'about.skillsTitle':'Fähigkeiten & Tools','about.highlightsTitle':'Aktuelle Highlights',
+        'about.h2025':'2025','about.h2025Text':'Start einer Firmenwebsite, die die Conversions um 38 % steigerte.',
+        'about.h2024':'2024','about.h2024Text':'Portfolio-Theme mit Accessibility-First-Komponenten neu aufgebaut.',
+        'about.h2023':'2023','about.h2023Text':'Design-System-Starter erstellt, von mehreren Teams übernommen.',
+        'about.cta':'Arbeite mit mir',
+        'footer.privacy':'Datenschutz','footer.terms':'Nutzungsbedingungen','footer.impressum':'Impressum'
+      },
+      pl: {
+        'nav.contact':'KONTAKT','nav.projects':'MOJE STRONY','nav.about':'O MNIE',
+        'about.title':'O mnie','about.lead':'Krótko o tym, kim jestem, co tworzę i jak pracuję.',
+        'about.introTitle':'Cześć, jestem Your Name 👋',
+        'about.introText':'Projektuję i tworzę szybkie, przejrzyste strony z naciskiem na wydajność i detale. Mój proces: zrozumieć cel, rozważyć opcje, szybko prototypować i dostarczać solidny kod.',
+        'about.skillsTitle':'Umiejętności i narzędzia','about.highlightsTitle':'Ostatnie osiągnięcia',
+        'about.h2025':'2025','about.h2025Text':'Wdrożenie strony firmowej, która zwiększyła konwersje o 38%.',
+        'about.h2024':'2024','about.h2024Text':'Przebudowa motywu portfolio z naciskiem na dostępność.',
+        'about.h2023':'2023','about.h2023Text':'Stworzenie startera systemu projektowego używanego przez zespoły.',
+        'about.cta':'Pracuj ze mną',
+        'footer.privacy':'Prywatność','footer.terms':'Warunki','footer.imprint':'Imprint'
+      }
+    };
+
+    function applyTranslations(lang){
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(dict[key] !== undefined){
+          if(dict[key].includes('<br')) el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        }
+      });
+    }
+
+    function setLang(lang){
+      localStorage.setItem(STORAGE_KEY, lang);
+      document.documentElement.setAttribute('lang', lang);
+      const cur = document.getElementById('langCurrent');
+      if (cur) cur.textContent = lang.toUpperCase();
+      const sel = document.getElementById('langSelect');
+      if (sel) sel.value = lang;
+      applyTranslations(lang);
+      window.currentLang = lang;
+    }
+
+    window.setLang = setLang;
+    window.t = (key)=> (i18n[window.currentLang || (localStorage.getItem('site_lang') || 'en')] || i18n.en)[key] || key;
+
+    // init + desktop select
+    setLang(localStorage.getItem('site_lang') || 'en');
+    const desktopSel = document.getElementById('langSelect');
+    if (desktopSel) desktopSel.addEventListener('change', e=> setLang(e.target.value));
+  })();
+  </script>
+
+  <!-- Shared behavior (drawer, mobile drop-up, footer year, etc.) -->
+  <script src="./script.js" defer></script>
+</body>
+</html>
